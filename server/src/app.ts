@@ -21,11 +21,12 @@ export function createApp() {
   app.use(
     helmet({
       contentSecurityPolicy: false, // Allows Leaflet OSM tiles & Google Fonts cleanly
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
     })
   );
   app.use(
     cors({
-      origin: env.nodeEnv === 'development' ? [env.clientUrl, 'http://localhost:5173'] : true,
+      origin: true,
       credentials: false,
     })
   );
@@ -47,6 +48,14 @@ export function createApp() {
         return;
       }
       res.sendFile(path.join(clientDistPath, 'index.html'));
+    });
+  } else {
+    app.get('/', (_req, res) => {
+      res.json({
+        status: 'ok',
+        service: 'VAYURA AI API',
+        health: '/api/health',
+      });
     });
   }
 
