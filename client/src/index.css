@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #f8faf9;
+    color: #17251d;
+  }
+
+  .dark body {
+    background-color: #0b120e;
+    color: #e8f0eb;
+  }
+}
+
+.leaflet-container {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  z-index: 10;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
